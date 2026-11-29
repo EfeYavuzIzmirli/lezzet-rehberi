@@ -10,8 +10,9 @@
 
 <header>
     <h1>Lezzet Rehberi</h1>
+    <button id="mobilMenuBtn" class="mobil-menu-btn" type="button">☰ Menü</button>
     <nav>
-        <ul>
+        <ul id="anaMenu">
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="tarifler.html" class="aktif">Tarifler</a></li>
             <li><a href="hakkimizda.html">Hakkımızda</a></li>
@@ -28,27 +29,63 @@
 
     <section class="kart-listesi">
         <article class="tarif-karti">
-            <h3>Fırında Kremalı Makarna</h3>
-            <p><strong>Kategori:</strong> Ana Yemek</p>
-            <p><strong>Süre:</strong> 25 Dakika</p>
-            <p>Fırında nar gibi kızaran kaşar ve krema uyumuyla lezzetli bir İtalyan klasiği.</p>
-            <a href="index.html#tarifler" class="detay-link">Tarife Git</a>
+            <div>
+                <h3>Fırında Kremalı Makarna</h3>
+                <p><strong>Kategori:</strong> Ana Yemek</p>
+                <p><strong>Süre:</strong> 25 Dakika</p>
+                <p>Fırında nar gibi kızaran kaşar ve krema uyumuyla lezzetli bir İtalyan klasiği.</p>
+
+                <div class="tarif-detay-alani gizli">
+                    <h4>Malzemeler:</h4>
+                    <ul>
+                        <li>1 paket makarna</li>
+                        <li>200 ml krema</li>
+                        <li>1 su bardağı kaşar peyniri</li>
+                    </ul>
+                    <p><strong>Yapılışı:</strong> Makarnayı haşlayıp kremayla karıştırın, üzerine kaşar ekleyip 180°C fırında pişirin.</p>
+                </div>
+            </div>
+            <button type="button" class="detay-btn">Detayları Gör</button>
         </article>
 
         <article class="tarif-karti">
-            <h3>Klasik Mercimek Çorbası</h3>
-            <p><strong>Kategori:</strong> Çorbalar</p>
-            <p><strong>Süre:</strong> 20 Dakika</p>
-            <p>Tereyağlı sosu ve limon eşliğinde içinizi ısıtacak geleneksel başlangıç çorbası.</p>
-            <a href="index.html" class="detay-link">Tarife Git</a>
+            <div>
+                <h3>Klasik Mercimek Çorbası</h3>
+                <p><strong>Kategori:</strong> Çorbalar</p>
+                <p><strong>Süre:</strong> 20 Dakika</p>
+                <p>Tereyağlı sosu ve limon eşliğinde içinizi ısıtacak geleneksel başlangıç çorbası.</p>
+
+                <div class="tarif-detay-alani gizli">
+                    <h4>Malzemeler:</h4>
+                    <ul>
+                        <li>1 su bardağı kırmızı mercimek</li>
+                        <li>1 adet kuru soğan ve havuç</li>
+                        <li>1 yemek kaşığı tereyağı, nane</li>
+                    </ul>
+                    <p><strong>Yapılışı:</strong> Sebzeleri ve mercimeği yumuşayana dek haşlayıp blenderdan geçirin, kızgın tereyağı gezdirin.</p>
+                </div>
+            </div>
+            <button type="button" class="detay-btn">Detayları Gör</button>
         </article>
 
         <article class="tarif-karti">
-            <h3>Pratik Mozaik Pasta</h3>
-            <p><strong>Kategori:</strong> Tatlılar</p>
-            <p><strong>Süre:</strong> 15 Dakika</p>
-            <p>Bisküvi, kakao ve sütün buluştuğu fırın gerektirmeyen en pratik tatlı çözümü.</p>
-            <a href="index.html" class="detay-link">Tarife Git</a>
+            <div>
+                <h3>Pratik Mozaik Pasta</h3>
+                <p><strong>Kategori:</strong> Tatlılar</p>
+                <p><strong>Süre:</strong> 15 Dakika</p>
+                <p>Bisküvi, kakao ve sütün buluştuğu fırın gerektirmeyen en pratik tatlı çözümü.</p>
+
+                <div class="tarif-detay-alani gizli">
+                    <h4>Malzemeler:</h4>
+                    <ul>
+                        <li>2 paket petibör bisküvi</li>
+                        <li>1 su bardağı süt</li>
+                        <li>3 yemek kaşığı kakao ve tereyağı</li>
+                    </ul>
+                    <p><strong>Yapılışı:</strong> Kırılmış bisküvileri kakaolu süt karışımıyla harmanlayın, streç filme sarıp dondurucuda dinlendirin.</p>
+                </div>
+            </div>
+            <button type="button" class="detay-btn">Detayları Gör</button>
         </article>
     </section>
 </main>
@@ -57,5 +94,6 @@
     <p>&copy; 2026 Lezzet Rehberi · Tüm hakları saklıdır.</p>
 </footer>
 
+<script src="js/app.js"></script>
 </body>
 </html>
