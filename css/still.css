@@ -124,6 +124,39 @@ textarea {
     border: 1px solid #cccccc;
     border-radius: 4px;
     font-family: inherit;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+input.input-hata,
+textarea.input-hata {
+    border: 2px solid #c0392b;
+    background-color: #fff6f6;
+}
+
+input.input-gecerli,
+textarea.input-gecerli {
+    border: 2px solid #27ae60;
+    background-color: #f4fbf7;
+}
+
+.alan-uyari {
+    display: block;
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+.karakter-sayaci {
+    display: block;
+    font-size: 12px;
+    color: #666666;
+    margin-top: 4px;
+}
+
+.karakter-sayaci.sinir-yakin {
+    color: #d35400;
+    font-weight: bold;
 }
 
 button {
@@ -192,6 +225,61 @@ button:hover {
     background-color: #fdf5e6;
     padding: 20px;
     border-radius: 6px;
+}
+
+.form-bildirim {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    display: none;
+}
+
+.form-bildirim.hata {
+    display: block;
+    background-color: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c6cb;
+}
+
+.form-bildirim.basari {
+    display: block;
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #c3e6cb;
+}
+
+.yorumlar-bolumu {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.yorum-karti {
+    background-color: #fdf5e6;
+    border-left: 4px solid #d35400;
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.yorum-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.yorum-rozet {
+    background-color: #d35400;
+    color: white;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
 }
 
 footer {
