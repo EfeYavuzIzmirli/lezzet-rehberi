@@ -35,33 +35,38 @@
             <p><strong>Çalışma Saatleri:</strong> Hafta içi 09:00 - 18:00</p>
         </article>
 
-        <form id="iletisimFormu" action="" method="post">
+        <form id="iletisimFormu" action="" method="post" novalidate>
             <p>
                 <label for="iletisimAd">Adınız Soyadınız:</label><br>
                 <input type="text" id="iletisimAd" name="iletisimAd" placeholder="Ad Soyad giriniz" required>
+                <span class="alan-uyari" id="iletisimAdHata"></span>
             </p>
 
             <p>
                 <label for="iletisimEposta">E-posta Adresiniz:</label><br>
                 <input type="email" id="iletisimEposta" name="iletisimEposta" placeholder="ornek@mail.com" required>
+                <span class="alan-uyari" id="iletisimEpostaHata"></span>
             </p>
 
             <p>
                 <label for="iletisimKonu">Konu:</label><br>
                 <select id="iletisimKonu" name="iletisimKonu">
-                    <option value="oneri">Tarif Önerisi</option>
-                    <option value="hata">Hata Bildirimi</option>
-                    <option value="isbirligi">İş Birliği</option>
-                    <option value="diger">Diğer</option>
+                    <option value="Tarif Önerisi">Tarif Önerisi</option>
+                    <option value="Hata Bildirimi">Hata Bildirimi</option>
+                    <option value="İş Birliği">İş Birliği</option>
+                    <option value="Diğer">Diğer</option>
                 </select>
             </p>
 
             <p>
                 <label for="iletisimMesaj">Mesajınız:</label><br>
-                <textarea id="iletisimMesaj" name="iletisimMesaj" rows="5" cols="45" placeholder="Mesajınızı buraya yazınız..." required></textarea>
+                <textarea id="iletisimMesaj" name="iletisimMesaj" rows="5" cols="45" maxlength="300" placeholder="Mesajınızı buraya yazınız..." required></textarea>
+                <span class="karakter-sayaci" id="iletisimMesajSayac">0 / 300 karakter</span>
+                <span class="alan-uyari" id="iletisimMesajHata"></span>
             </p>
 
             <button type="submit">Mesajı Gönder</button>
+            <div class="form-bildirim"></div>
         </form>
     </section>
 </main>

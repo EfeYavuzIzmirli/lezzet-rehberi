@@ -91,38 +91,57 @@
     <section id="bulten">
         <h2>Tarifi Puanla, Bültene Abone Ol ve Deneyimlerini Bizimle Paylaş</h2>
 
-        <form id="tarifFormu" action="" method="get">
+        <form id="tarifFormu" action="" method="get" novalidate>
             <p>
                 <label for="adSoyad">Adınız Soyadınız:</label><br>
                 <input type="text" id="adSoyad" name="adSoyad" placeholder="Örn: Efe İzmirli" required>
+                <span class="alan-uyari" id="adSoyadHata"></span>
             </p>
 
             <p>
                 <label for="eposta">E-posta Adresiniz:</label><br>
                 <input type="email" id="eposta" name="eposta" placeholder="Örn: izmirliefeyavuz@gmail.com" required>
+                <span class="alan-uyari" id="epostaHata"></span>
             </p>
 
             <p>
                 <label for="puan">Tarife Puanınız (1-10):</label><br>
                 <input type="number" id="puan" name="puan" min="1" max="10" value="10" required>
+                <span class="alan-uyari" id="puanHata"></span>
             </p>
 
             <p>
                 <label for="zorluk">Sizce bu tarifin zorluk seviyesi nedir?</label><br>
                 <select id="zorluk" name="zorluk">
-                    <option value="kolay">Kolay</option>
-                    <option value="orta" selected>Orta</option>
-                    <option value="zor">Zor / Zahmetli</option>
+                    <option value="Kolay">Kolay</option>
+                    <option value="Orta" selected>Orta</option>
+                    <option value="Zor / Zahmetli">Zor / Zahmetli</option>
                 </select>
             </p>
 
             <p>
                 <label for="yorum">Yorumunuz / Pişirme Notunuz:</label><br>
-                <textarea id="yorum" name="yorum" rows="3" cols="50" placeholder="Deneyimlerinizi yazın..."></textarea>
+                <textarea id="yorum" name="yorum" rows="3" cols="50" maxlength="200" placeholder="Deneyimlerinizi yazın..."></textarea>
+                <span class="karakter-sayaci" id="yorumSayac">0 / 200 karakter</span>
+                <span class="alan-uyari" id="yorumHata"></span>
             </p>
 
             <button type="submit">Gönder ve Kaydol</button>
+            <div class="form-bildirim"></div>
         </form>
+
+        <div class="yorumlar-bolumu">
+            <h3>Kullanıcı Değerlendirmeleri (<span id="yorumSayisi">1</span> Yorum · Ortalama: <span id="ortalamaPuan">9.0</span>/10)</h3>
+            <div id="yorumListesi">
+                <article class="yorum-karti">
+                    <div class="yorum-ust">
+                        <strong>Kuzey Özkan</strong>
+                        <span class="yorum-rozet">Puan: 9/10 · Zorluk: Kolay</span>
+                    </div>
+                    <p>Kremayı biraz sarımsak ve karabiberle ısıtınca lezzeti katlandı, çok pratik bir tarif.</p>
+                </article>
+            </div>
+        </div>
     </section>
 </main>
 
