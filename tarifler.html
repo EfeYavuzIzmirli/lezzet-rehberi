@@ -27,10 +27,28 @@
         <p>Mutfakta deneyebileceğiniz pratik ve seçkin lezzetler.</p>
     </section>
 
-    <section class="kart-listesi">
-        <article class="tarif-karti">
+    <section class="filtre-alani">
+        <div class="arama-kutusu-grup">
+            <label for="tarifArama"><strong>Tarif veya Malzeme Ara:</strong></label>
+            <input type="text" id="tarifArama" placeholder="Örn: makarna, mercimek, kakao...">
+        </div>
+
+        <div class="kategori-butonlari">
+            <button type="button" class="filtre-btn aktif-filtre" data-kategori="tumu">Tümü</button>
+            <button type="button" class="filtre-btn" data-kategori="Ana Yemek">Ana Yemek</button>
+            <button type="button" class="filtre-btn" data-kategori="Çorbalar">Çorbalar</button>
+            <button type="button" class="filtre-btn" data-kategori="Tatlılar">Tatlılar</button>
+            <button type="button" id="favoriFiltreBtn" class="favori-filtre-btn">♡ Sadece Favorilerim (<span id="favoriSayaci">0</span>)</button>
+        </div>
+    </section>
+
+    <section class="kart-listesi" id="tarifKartListesi">
+        <article class="tarif-karti" data-id="tarif-1" data-kategori="Ana Yemek">
             <div>
-                <h3>Fırında Kremalı Makarna</h3>
+                <div class="kart-ust-satir">
+                    <h3>Fırında Kremalı Makarna</h3>
+                    <button type="button" class="favori-btn" data-tarif-id="tarif-1">♡ Favori</button>
+                </div>
                 <p><strong>Kategori:</strong> Ana Yemek</p>
                 <p><strong>Süre:</strong> 25 Dakika</p>
                 <p>Fırında nar gibi kızaran kaşar ve krema uyumuyla lezzetli bir İtalyan klasiği.</p>
@@ -48,9 +66,12 @@
             <button type="button" class="detay-btn">Detayları Gör</button>
         </article>
 
-        <article class="tarif-karti">
+        <article class="tarif-karti" data-id="tarif-2" data-kategori="Çorbalar">
             <div>
-                <h3>Klasik Mercimek Çorbası</h3>
+                <div class="kart-ust-satir">
+                    <h3>Klasik Mercimek Çorbası</h3>
+                    <button type="button" class="favori-btn" data-tarif-id="tarif-2">♡ Favori</button>
+                </div>
                 <p><strong>Kategori:</strong> Çorbalar</p>
                 <p><strong>Süre:</strong> 20 Dakika</p>
                 <p>Tereyağlı sosu ve limon eşliğinde içinizi ısıtacak geleneksel başlangıç çorbası.</p>
@@ -68,9 +89,12 @@
             <button type="button" class="detay-btn">Detayları Gör</button>
         </article>
 
-        <article class="tarif-karti">
+        <article class="tarif-karti" data-id="tarif-3" data-kategori="Tatlılar">
             <div>
-                <h3>Pratik Mozaik Pasta</h3>
+                <div class="kart-ust-satir">
+                    <h3>Pratik Mozaik Pasta</h3>
+                    <button type="button" class="favori-btn" data-tarif-id="tarif-3">♡ Favori</button>
+                </div>
                 <p><strong>Kategori:</strong> Tatlılar</p>
                 <p><strong>Süre:</strong> 15 Dakika</p>
                 <p>Bisküvi, kakao ve sütün buluştuğu fırın gerektirmeyen en pratik tatlı çözümü.</p>
@@ -87,6 +111,10 @@
             </div>
             <button type="button" class="detay-btn">Detayları Gör</button>
         </article>
+    </section>
+
+    <section id="sonucYokMesaji" class="sonuc-yok-kutusu gizli">
+        <p>Aradığınız kritere veya kategoriye uygun tarif bulunamadı.</p>
     </section>
 </main>
 
