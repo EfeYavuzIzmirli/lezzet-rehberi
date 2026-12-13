@@ -1,5 +1,19 @@
-let toplamPuan = 9;
-let toplamYorumSayisi = 1;
+const FAVORILER_ANAHTAR = "lezzetRehberiFavoriler";
+const YORUMLAR_ANAHTAR = "lezzetRehberiYorumlar";
+
+const VARSAYILAN_YORUMLAR = [
+    {
+        id: "varsayilan-1",
+        ad: "Kuzey Özkan",
+        puan: 9,
+        zorluk: "Kolay",
+        yorumMetni: "Kremayı biraz sarımsak ve karabiberle ısıtınca lezzeti katlandı, çok pratik bir tarif.",
+        silinebilir: false
+    }
+];
+
+let seciliKategori = "tumu";
+let sadeceFavorilerAktif = false;
 
 function mobilMenuyuAcKapa() {
     const navListesi = document.querySelector("#anaMenu");
@@ -18,6 +32,89 @@ function tarifDetayiniGosterGizle(buton) {
     } else {
         detayAlani.classList.add("gizli");
         buton.textContent = "Detayları Gör";
+    }
+}
+
+function favorileriGetir() {
+    const kayitli = localStorage.getItem(FAVORILER_ANAHTAR);
+    return kayitli ? JSON.parse(kayitli) : [];
+}
+
+function favorileriKaydet(favoriListesi) {
+    localStorage.setItem(FAVORILER_ANAHTAR, JSON.stringify(favoriListesi));
+}
+
+function favoriArayuzunuGuncelle() {
+    const favoriler = favorileriGetir();
+    const favoriButonlari = document.querySelectorAll(".favori-btn");
+    const sayacElementi = document.querySelector("#favoriSayaci");
+
+    if (sayacElementi) {
+        sayacElementi.textContent = favoriler.length;
+    }
+
+    favoriButonlari.forEach(function (buton) {
+        const tarifId = buton.dataset.tarifId;
+        if (favoriler.includes(tarifId)) {
+            buton.classList.add("favori-aktif");
+            buton.textContent = "♥ Favorilerde";
+        } else {
+            buton.classList.remove("favori-aktif");
+            buton.textContent = "♡ Favori";
+        }
+    });
+}
+
+function favoriEkleCikar(tarifId) {
+    let favoriler = favorileriGetir();
+
+    if (favoriler.includes(tarifId)) {
+        favoriler = favoriler.filter(function (id) {
+            return id !== tarifId;
+        });
+    } else {
+        favoriler.push(tarifId);
+    }
+
+    favorileriKaydet(favoriler);
+    favoriArayuzunuGuncelle();
+    tarifleriFiltrele();
+}
+
+function tarifleriFiltrele() {
+    const aramaInput = document.querySelector("#tarifArama");
+    const kartlar = document.querySelectorAll(".tarif-karti");
+    const sonucYokKutusu = document.querySelector("#sonucYokMesaji");
+
+    if (!kartlar.length) return;
+
+    const arananMetin = aramaInput ? aramaInput.value.trim().toLowerCase() : "";
+    const favoriler = favorileriGetir();
+    let gorunenSayisi = 0;
+
+    kartlar.forEach(function (kart) {
+        const kartKategori = kart.dataset.kategori;
+        const kartId = kart.dataset.id;
+        const kartIcerik = kart.textContent.toLowerCase();
+
+        const kategoriUygun = seciliKategori === "tumu" || kartKategori === seciliKategori;
+        const aramaUygun = arananMetin === "" || kartIcerik.includes(arananMetin);
+        const favoriUygun = !sadeceFavorilerAktif || favoriler.includes(kartId);
+
+        if (kategoriUygun && aramaUygun && favoriUygun) {
+            kart.classList.remove("gizli");
+            gorunenSayisi += 1;
+        } else {
+            kart.classList.add("gizli");
+        }
+    });
+
+    if (sonucYokKutusu) {
+        if (gorunenSayisi === 0) {
+            sonucYokKutusu.classList.remove("gizli");
+        } else {
+            sonucYokKutusu.classList.add("gizli");
+        }
     }
 }
 
@@ -205,39 +302,101 @@ function tarifYorumDogrula() {
     return true;
 }
 
+function yorumlariGetir() {
+    const kayitli = localStorage.getItem(YORUMLAR_ANAHTAR);
+    if (!kayitli) {
+        localStorage.setItem(YORUMLAR_ANAHTAR, JSON.stringify(VARSAYILAN_YORUMLAR));
+        return VARSAYILAN_YORUMLAR;
+    }
+    return JSON.parse(kayitli);
+}
+
+function yorumlariKaydet(yorumListesi) {
+    localStorage.setItem(YORUMLAR_ANAHTAR, JSON.stringify(yorumListesi));
+}
+
+function yorumSil(yorumId) {
+    let yorumlar = yorumlariGetir();
+    yorumlar = yorumlar.filter(function (item) {
+        return item.id !== yorumId;
+    });
+    yorumlariKaydet(yorumlar);
+    yorumlariEkranaCiz();
+}
+
+function yorumlariEkranaCiz() {
+    const yorumListesiKutusu = document.querySelector("#yorumListesi");
+    const sayiElementi = document.querySelector("#yorumSayisi");
+    const ortalamaElementi = document.querySelector("#ortalamaPuan");
+
+    if (!yorumListesiKutusu) return;
+
+    const yorumlar = yorumlariGetir();
+    yorumListesiKutusu.innerHTML = "";
+
+    let toplam = 0;
+
+    yorumlar.forEach(function (yorumObj) {
+        toplam += Number(yorumObj.puan);
+
+        const kart = document.createElement("article");
+        kart.className = "yorum-karti";
+
+        const ustBilgi = document.createElement("div");
+        ustBilgi.className = "yorum-ust";
+
+        const isimBaslik = document.createElement("strong");
+        isimBaslik.textContent = yorumObj.ad;
+
+        const sagGrup = document.createElement("div");
+        sagGrup.className = "yorum-sag-grup";
+
+        const rozet = document.createElement("span");
+        rozet.className = "yorum-rozet";
+        rozet.textContent = "Puan: " + yorumObj.puan + "/10 · Zorluk: " + yorumObj.zorluk;
+
+        sagGrup.appendChild(rozet);
+
+        if (yorumObj.silinebilir) {
+            const silBtn = document.createElement("button");
+            silBtn.type = "button";
+            silBtn.className = "yorum-sil-btn";
+            silBtn.textContent = "Sil";
+            silBtn.addEventListener("click", function () {
+                yorumSil(yorumObj.id);
+            });
+            sagGrup.appendChild(silBtn);
+        }
+
+        const paragraf = document.createElement("p");
+        paragraf.textContent = yorumObj.yorumMetni;
+
+        ustBilgi.appendChild(isimBaslik);
+        ustBilgi.appendChild(sagGrup);
+        kart.appendChild(ustBilgi);
+        kart.appendChild(paragraf);
+
+        yorumListesiKutusu.appendChild(kart);
+    });
+
+    const ortalama = yorumlar.length > 0 ? (toplam / yorumlar.length).toFixed(1) : "0.0";
+    if (sayiElementi) sayiElementi.textContent = yorumlar.length;
+    if (ortalamaElementi) ortalamaElementi.textContent = ortalama;
+}
+
 function yeniYorumKartiEkle(ad, puan, zorluk, yorumMetni) {
-    const yorumListesi = document.querySelector("#yorumListesi");
-    if (!yorumListesi) return;
-
-    const kart = document.createElement("article");
-    kart.className = "yorum-karti";
-
-    const ustBilgi = document.createElement("div");
-    ustBilgi.className = "yorum-ust";
-
-    const isimBaslik = document.createElement("strong");
-    isimBaslik.textContent = ad;
-
-    const rozet = document.createElement("span");
-    rozet.className = "yorum-rozet";
-    rozet.textContent = "Puan: " + puan + "/10 · Zorluk: " + zorluk;
-
-    const paragraf = document.createElement("p");
-    paragraf.textContent = yorumMetni;
-
-    ustBilgi.appendChild(isimBaslik);
-    ustBilgi.appendChild(rozet);
-    kart.appendChild(ustBilgi);
-    kart.appendChild(paragraf);
-
-    yorumListesi.prepend(kart);
-
-    toplamYorumSayisi += 1;
-    toplamPuan += puan;
-    const ortalama = (toplamPuan / toplamYorumSayisi).toFixed(1);
-
-    document.querySelector("#yorumSayisi").textContent = toplamYorumSayisi;
-    document.querySelector("#ortalamaPuan").textContent = ortalama;
+    const yorumlar = yorumlariGetir();
+    const yeniYorum = {
+        id: "yorum-" + Date.now(),
+        ad: ad,
+        puan: puan,
+        zorluk: zorluk,
+        yorumMetni: yorumMetni,
+        silinebilir: true
+    };
+    yorumlar.unshift(yeniYorum);
+    yorumlariKaydet(yorumlar);
+    yorumlariEkranaCiz();
 }
 
 function tarifFormuKontrol(olay) {
@@ -262,7 +421,7 @@ function tarifFormuKontrol(olay) {
     const yorumMetni = document.querySelector("#yorum").value.trim();
 
     yeniYorumKartiEkle(ad, puan, zorluk, yorumMetni);
-    bildirimGoster(bildirimKutusu, "Teşekkürler " + ad + "! Değerlendirmeniz aşağıya eklendi ve bülten kaydınız alındı.", "basari");
+    bildirimGoster(bildirimKutusu, "Teşekkürler " + ad + "! Değerlendirmeniz tarayıcı hafızasına kaydedildi.", "basari");
 
     form.reset();
     formSinirlariniTemizle(form);
@@ -281,6 +440,42 @@ function sayfaBaslat() {
         });
     });
 
+    const favoriButonlari = document.querySelectorAll(".favori-btn");
+    if (favoriButonlari.length) {
+        favoriArayuzunuGuncelle();
+        favoriButonlari.forEach(function (buton) {
+            buton.addEventListener("click", function () {
+                favoriEkleCikar(buton.dataset.tarifId);
+            });
+        });
+    }
+
+    const aramaInput = document.querySelector("#tarifArama");
+    if (aramaInput) {
+        aramaInput.addEventListener("input", tarifleriFiltrele);
+    }
+
+    const filtreButonlari = document.querySelectorAll(".filtre-btn");
+    filtreButonlari.forEach(function (buton) {
+        buton.addEventListener("click", function () {
+            filtreButonlari.forEach(function (b) {
+                b.classList.remove("aktif-filtre");
+            });
+            buton.classList.add("aktif-filtre");
+            seciliKategori = buton.dataset.kategori;
+            tarifleriFiltrele();
+        });
+    });
+
+    const favoriFiltreBtn = document.querySelector("#favoriFiltreBtn");
+    if (favoriFiltreBtn) {
+        favoriFiltreBtn.addEventListener("click", function () {
+            sadeceFavorilerAktif = !sadeceFavorilerAktif;
+            favoriFiltreBtn.classList.toggle("aktif-filtre", sadeceFavorilerAktif);
+            tarifleriFiltrele();
+        });
+    }
+
     const iletisimFormu = document.querySelector("#iletisimFormu");
     if (iletisimFormu) {
         document.querySelector("#iletisimAd").addEventListener("blur", iletisimAdDogrula);
@@ -292,6 +487,7 @@ function sayfaBaslat() {
 
     const tarifFormu = document.querySelector("#tarifFormu");
     if (tarifFormu) {
+        yorumlariEkranaCiz();
         document.querySelector("#adSoyad").addEventListener("blur", tarifAdDogrula);
         document.querySelector("#eposta").addEventListener("blur", tarifEpostaDogrula);
         document.querySelector("#puan").addEventListener("blur", tarifPuanDogrula);
