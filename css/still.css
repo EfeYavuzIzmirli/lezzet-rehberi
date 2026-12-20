@@ -11,6 +11,17 @@ body {
     color: #333333;
 }
 
+.okuma-cubugu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background-color: #ff9800;
+    z-index: 1000;
+    transition: width 0.1s linear;
+}
+
 header {
     background-color: #d35400;
     color: white;
@@ -92,6 +103,30 @@ img {
     height: auto;
 }
 
+.porsiyon-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.porsiyon-bar select {
+    width: auto;
+    min-width: 140px;
+    margin-top: 0;
+}
+
+.durum-rozeti {
+    background-color: #fdf5e6;
+    color: #a04000;
+    border: 1px solid #d35400;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -159,6 +194,12 @@ textarea.input-gecerli {
     font-weight: bold;
 }
 
+.form-aksiyon-satir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 button {
     background-color: #d35400;
     color: white;
@@ -173,8 +214,60 @@ button:hover {
     background-color: #a04000;
 }
 
+.ikincil-btn {
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #bbbbbb;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ikincil-btn:hover {
+    background-color: #eeeeee;
+    color: #222222;
+}
+
 .sayfa-baslik {
     text-align: center;
+}
+
+.filtre-alani {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.arama-kutusu-grup {
+    display: flex;
+    flex-direction: column;
+}
+
+.kategori-butonlari {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filtre-btn,
+.favori-filtre-btn {
+    background-color: #f4f4f4;
+    color: #333333;
+    border: 1px solid #cccccc;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filtre-btn:hover,
+.favori-filtre-btn:hover {
+    background-color: #e6e6e6;
+}
+
+.filtre-btn.aktif-filtre,
+.favori-filtre-btn.aktif-filtre {
+    background-color: #d35400;
+    color: white;
+    border-color: #d35400;
 }
 
 .kart-listesi {
@@ -192,6 +285,45 @@ button:hover {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.kart-ust-satir {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.kart-ust-satir h3 {
+    margin: 0;
+}
+
+.favori-btn {
+    background-color: #ffffff;
+    color: #d35400;
+    border: 1px solid #d35400;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.favori-btn:hover {
+    background-color: #fdf5e6;
+}
+
+.favori-btn.favori-aktif {
+    background-color: #d35400;
+    color: white;
+}
+
+.sonuc-yok-kutusu {
+    text-align: center;
+    background-color: #fff8f0;
+    border: 1px dashed #d35400;
+    color: #a04000;
+    font-weight: bold;
 }
 
 .tarif-detay-alani {
@@ -273,6 +405,12 @@ button:hover {
     gap: 8px;
 }
 
+.yorum-sag-grup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .yorum-rozet {
     background-color: #d35400;
     color: white;
@@ -280,6 +418,31 @@ button:hover {
     padding: 3px 8px;
     border-radius: 4px;
     font-weight: bold;
+}
+
+.yorum-sil-btn {
+    background-color: #c0392b;
+    color: white;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.yorum-sil-btn:hover {
+    background-color: #96281b;
+}
+
+.yukari-cik-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: none;
+    z-index: 990;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.yukari-cik-btn.gorunur {
+    display: inline-block;
 }
 
 footer {
