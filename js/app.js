@@ -1,5 +1,6 @@
 const FAVORILER_ANAHTAR = "lezzetRehberiFavoriler";
 const YORUMLAR_ANAHTAR = "lezzetRehberiYorumlar";
+const DURUM_ANAHTAR = "lezzetRehberiDurumHafta8";
 
 const VARSAYILAN_YORUMLAR = [
     {
@@ -12,8 +13,32 @@ const VARSAYILAN_YORUMLAR = [
     }
 ];
 
-let seciliKategori = "tumu";
-let sadeceFavorilerAktif = false;
+const VARSAYILAN_DURUM = {
+    kategori: "tumu",
+    arama: "",
+    sadeceFavoriler: false,
+    porsiyon: 1
+};
+
+let durum = { ...VARSAYILAN_DURUM };
+
+function durumYukle() {
+    const kayitli = localStorage.getItem(DURUM_ANAHTAR);
+    if (!kayitli) {
+        durum = { ...VARSAYILAN_DURUM };
+        return;
+    }
+    try {
+        const parsed = JSON.parse(kayitli);
+        durum = { ...VARSAYILAN_DURUM, ...parsed };
+    } catch {
+        durum = { ...VARSAYILAN_DURUM };
+    }
+}
+
+function durumKaydet() {
+    localStorage.setItem(DURUM_ANAHTAR, JSON.stringify(durum));
+}
 
 function mobilMenuyuAcKapa() {
     const navListesi = document.querySelector("#anaMenu");
@@ -81,6 +106,24 @@ function favoriEkleCikar(tarifId) {
     tarifleriFiltrele();
 }
 
+function filtreButonArayuzunuSenkronizeEt() {
+    const filtreButonlari = document.querySelectorAll(".filtre-btn");
+    filtreButonlari.forEach(function (buton) {
+        const aktifMi = buton.dataset.kategori === durum.kategori;
+        buton.classList.toggle("aktif-filtre", aktifMi);
+    });
+
+    const favoriFiltreBtn = document.querySelector("#favoriFiltreBtn");
+    if (favoriFiltreBtn) {
+        favoriFiltreBtn.classList.toggle("aktif-filtre", Boolean(durum.sadeceFavoriler));
+    }
+
+    const aramaInput = document.querySelector("#tarifArama");
+    if (aramaInput && aramaInput.value !== durum.arama) {
+        aramaInput.value = durum.arama;
+    }
+}
+
 function tarifleriFiltrele() {
     const aramaInput = document.querySelector("#tarifArama");
     const kartlar = document.querySelectorAll(".tarif-karti");
@@ -89,6 +132,9 @@ function tarifleriFiltrele() {
     if (!kartlar.length) return;
 
     const arananMetin = aramaInput ? aramaInput.value.trim().toLowerCase() : "";
+    durum.arama = aramaInput ? aramaInput.value : "";
+    durumKaydet();
+
     const favoriler = favorileriGetir();
     let gorunenSayisi = 0;
 
@@ -97,9 +143,9 @@ function tarifleriFiltrele() {
         const kartId = kart.dataset.id;
         const kartIcerik = kart.textContent.toLowerCase();
 
-        const kategoriUygun = seciliKategori === "tumu" || kartKategori === seciliKategori;
+        const kategoriUygun = durum.kategori === "tumu" || kartKategori === durum.kategori;
         const aramaUygun = arananMetin === "" || kartIcerik.includes(arananMetin);
-        const favoriUygun = !sadeceFavorilerAktif || favoriler.includes(kartId);
+        const favoriUygun = !durum.sadeceFavoriler || favoriler.includes(kartId);
 
         if (kategoriUygun && aramaUygun && favoriUygun) {
             kart.classList.remove("gizli");
@@ -115,6 +161,60 @@ function tarifleriFiltrele() {
         } else {
             sonucYokKutusu.classList.add("gizli");
         }
+    }
+}
+
+function porsiyonOlceginiUygula(carpan) {
+    const carpanSayi = Number(carpan) || 1;
+    durum.porsiyon = carpanSayi;
+    durumKaydet();
+
+    const secici = document.querySelector("#porsiyonSecici");
+    if (secici) secici.value = String(carpanSayi);
+
+    const bilgi = document.querySelector("#porsiyonBilgi");
+    if (bilgi) bilgi.textContent = carpanSayi + "x Ölçek";
+
+    const malzemeOgeleri = document.querySelectorAll("#malzemeListesi li[data-miktar]");
+    malzemeOgeleri.forEach(function (li) {
+        const temel = Number(li.dataset.miktar);
+        const birim = li.dataset.birim;
+        const yeniMiktar = temel * carpanSayi;
+        li.textContent = yeniMiktar + " " + birim;
+    });
+
+    const tabloHucreleri = document.querySelectorAll("td[data-tablo-deger]");
+    tabloHucreleri.forEach(function (td) {
+        const temel = Number(td.dataset.tabloDeger);
+        const birim = td.dataset.tabloBirim;
+        td.textContent = (temel * carpanSayi) + " " + birim;
+    });
+}
+
+function okumaCubuguVeYukariButonuBaslat() {
+    const cubuk = document.querySelector("#okumaCubugu");
+    const yukariBtn = document.querySelector("#yukariCikBtn");
+
+    function guncelle() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const yukseklik = document.documentElement.scrollHeight - window.innerHeight;
+        const oran = yukseklik > 0 ? Math.min(100, Math.max(0, (scrollTop / yukseklik) * 100)) : 0;
+
+        if (cubuk) {
+            cubuk.style.width = oran.toFixed(1) + "%";
+        }
+        if (yukariBtn) {
+            yukariBtn.classList.toggle("gorunur", scrollTop > 220);
+        }
+    }
+
+    window.addEventListener("scroll", guncelle, { passive: true });
+    guncelle();
+
+    if (yukariBtn) {
+        yukariBtn.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
     }
 }
 
@@ -428,6 +528,9 @@ function tarifFormuKontrol(olay) {
 }
 
 function sayfaBaslat() {
+    durumYukle();
+    okumaCubuguVeYukariButonuBaslat();
+
     const menuButonu = document.querySelector("#mobilMenuBtn");
     if (menuButonu) {
         menuButonu.addEventListener("click", mobilMenuyuAcKapa);
@@ -453,16 +556,19 @@ function sayfaBaslat() {
     const aramaInput = document.querySelector("#tarifArama");
     if (aramaInput) {
         aramaInput.addEventListener("input", tarifleriFiltrele);
+        aramaInput.addEventListener("keydown", function (olay) {
+            if (olay.key === "Escape") {
+                aramaInput.value = "";
+                tarifleriFiltrele();
+            }
+        });
     }
 
     const filtreButonlari = document.querySelectorAll(".filtre-btn");
     filtreButonlari.forEach(function (buton) {
         buton.addEventListener("click", function () {
-            filtreButonlari.forEach(function (b) {
-                b.classList.remove("aktif-filtre");
-            });
-            buton.classList.add("aktif-filtre");
-            seciliKategori = buton.dataset.kategori;
+            durum.kategori = buton.dataset.kategori;
+            filtreButonArayuzunuSenkronizeEt();
             tarifleriFiltrele();
         });
     });
@@ -470,9 +576,52 @@ function sayfaBaslat() {
     const favoriFiltreBtn = document.querySelector("#favoriFiltreBtn");
     if (favoriFiltreBtn) {
         favoriFiltreBtn.addEventListener("click", function () {
-            sadeceFavorilerAktif = !sadeceFavorilerAktif;
-            favoriFiltreBtn.classList.toggle("aktif-filtre", sadeceFavorilerAktif);
+            durum.sadeceFavoriler = !durum.sadeceFavoriler;
+            filtreButonArayuzunuSenkronizeEt();
             tarifleriFiltrele();
+        });
+    }
+
+    const filtreSifirlaBtn = document.querySelector("#filtreSifirlaBtn");
+    if (filtreSifirlaBtn) {
+        filtreSifirlaBtn.addEventListener("click", function () {
+            durum.kategori = "tumu";
+            durum.arama = "";
+            durum.sadeceFavoriler = false;
+            filtreButonArayuzunuSenkronizeEt();
+            tarifleriFiltrele();
+        });
+    }
+
+    if (document.querySelector("#tarifKartListesi")) {
+        filtreButonArayuzunuSenkronizeEt();
+        tarifleriFiltrele();
+    }
+
+    const porsiyonSecici = document.querySelector("#porsiyonSecici");
+    if (porsiyonSecici) {
+        porsiyonOlceginiUygula(durum.porsiyon);
+        porsiyonSecici.addEventListener("change", function () {
+            porsiyonOlceginiUygula(porsiyonSecici.value);
+        });
+    }
+
+    const verileriSifirlaBtn = document.querySelector("#verileriSifirlaBtn");
+    if (verileriSifirlaBtn) {
+        verileriSifirlaBtn.addEventListener("click", function () {
+            localStorage.removeItem(FAVORILER_ANAHTAR);
+            localStorage.removeItem(YORUMLAR_ANAHTAR);
+            localStorage.removeItem(DURUM_ANAHTAR);
+            durum = { ...VARSAYILAN_DURUM };
+            porsiyonOlceginiUygula(1);
+            yorumlariEkranaCiz();
+            const form = document.querySelector("#tarifFormu");
+            if (form) {
+                const bildirimKutusu = form.querySelector(".form-bildirim");
+                if (bildirimKutusu) {
+                    bildirimGoster(bildirimKutusu, "Yerel veriler sıfırlandı ve varsayılan duruma dönüldü.", "basari");
+                }
+            }
         });
     }
 
