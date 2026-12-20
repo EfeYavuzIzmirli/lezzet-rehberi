@@ -8,6 +8,8 @@
 </head>
 <body>
 
+<div id="okumaCubugu" class="okuma-cubugu" aria-hidden="true"></div>
+
 <header>
     <h1>Lezzet Rehberi</h1>
     <button id="mobilMenuBtn" class="mobil-menu-btn" type="button">☰ Menü</button>
@@ -29,7 +31,7 @@
 
     <section class="filtre-alani">
         <div class="arama-kutusu-grup">
-            <label for="tarifArama"><strong>Tarif veya Malzeme Ara:</strong></label>
+            <label for="tarifArama"><strong>Tarif veya Malzeme Ara (ESC ile temizle):</strong></label>
             <input type="text" id="tarifArama" placeholder="Örn: makarna, mercimek, kakao...">
         </div>
 
@@ -39,10 +41,11 @@
             <button type="button" class="filtre-btn" data-kategori="Çorbalar">Çorbalar</button>
             <button type="button" class="filtre-btn" data-kategori="Tatlılar">Tatlılar</button>
             <button type="button" id="favoriFiltreBtn" class="favori-filtre-btn">♡ Sadece Favorilerim (<span id="favoriSayaci">0</span>)</button>
+            <button type="button" id="filtreSifirlaBtn" class="ikincil-btn">Filtreleri Temizle</button>
         </div>
     </section>
 
-    <section class="kart-listesi" id="tarifKartListesi">
+    <section class="kart-listesi" id="tarifKartListesi" aria-live="polite">
         <article class="tarif-karti" data-id="tarif-1" data-kategori="Ana Yemek">
             <div>
                 <div class="kart-ust-satir">
@@ -113,10 +116,12 @@
         </article>
     </section>
 
-    <section id="sonucYokMesaji" class="sonuc-yok-kutusu gizli">
+    <section id="sonucYokMesaji" class="sonuc-yok-kutusu gizli" aria-live="polite">
         <p>Aradığınız kritere veya kategoriye uygun tarif bulunamadı.</p>
     </section>
 </main>
+
+<button type="button" id="yukariCikBtn" class="yukari-cik-btn" aria-label="Sayfanın en üstüne çık">↑ Yukarı</button>
 
 <footer>
     <p>&copy; 2026 Lezzet Rehberi · Tüm hakları saklıdır.</p>

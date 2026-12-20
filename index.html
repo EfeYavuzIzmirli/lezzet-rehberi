@@ -8,6 +8,8 @@
 </head>
 <body>
 
+<div id="okumaCubugu" class="okuma-cubugu" aria-hidden="true"></div>
+
 <header>
     <h1>Lezzet Rehberi</h1>
     <button id="mobilMenuBtn" class="mobil-menu-btn" type="button">☰ Menü</button>
@@ -30,14 +32,25 @@
     <section id="tarifler">
         <h2>Günün Tarifi: Fırında Kremalı Makarna</h2>
 
+        <div class="porsiyon-bar">
+            <label for="porsiyonSecici"><strong>Porsiyon Sayısı:</strong></label>
+            <select id="porsiyonSecici">
+                <option value="1" selected>1 Porsiyon</option>
+                <option value="2">2 Porsiyon</option>
+                <option value="3">3 Porsiyon</option>
+                <option value="4">4 Porsiyon</option>
+            </select>
+            <span id="porsiyonBilgi" class="durum-rozeti">1x Ölçek</span>
+        </div>
+
         <img src="img/yemek2.jpg" alt="Fırında Kremalı Makarna Görseli" width="300">
 
         <h3>Gerekli Malzemeler</h3>
-        <ul>
-            <li>1 paket makarna</li>
-            <li>200 ml krema</li>
-            <li>1 su bardağı kaşar peyniri</li>
-            <li>1 çay kaşığı tuz ve karabiber</li>
+        <ul id="malzemeListesi">
+            <li data-miktar="1" data-birim="paket makarna">1 paket makarna</li>
+            <li data-miktar="200" data-birim="ml krema">200 ml krema</li>
+            <li data-miktar="1" data-birim="su bardağı kaşar peyniri">1 su bardağı kaşar peyniri</li>
+            <li data-miktar="1" data-birim="çay kaşığı tuz ve karabiber">1 çay kaşığı tuz ve karabiber</li>
         </ul>
 
         <h3>Hazırlanış Adımları</h3>
@@ -55,29 +68,29 @@
             <thead>
                 <tr>
                     <th>Bileşenler</th>
-                    <th>Miktar (1 porsiyon)</th>
+                    <th>Miktar (Seçili Porsiyon)</th>
                     <th>Günlük İhtiyaç Oranı</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>Kalori</td>
-                    <td>450 kcal</td>
+                    <td data-tablo-deger="450" data-tablo-birim="kcal">450 kcal</td>
                     <td>%22</td>
                 </tr>
                 <tr>
                     <td>Karbonhidrat</td>
-                    <td>55 g</td>
+                    <td data-tablo-deger="55" data-tablo-birim="g">55 g</td>
                     <td>%18</td>
                 </tr>
                 <tr>
                     <td>Protein</td>
-                    <td>14 g</td>
+                    <td data-tablo-deger="14" data-tablo-birim="g">14 g</td>
                     <td>%28</td>
                 </tr>
                 <tr>
                     <td>Yağ</td>
-                    <td>18 g</td>
+                    <td data-tablo-deger="18" data-tablo-birim="g">18 g</td>
                     <td>%25</td>
                 </tr>
                 <tr>
@@ -126,16 +139,21 @@
                 <span class="alan-uyari" id="yorumHata"></span>
             </p>
 
-            <button type="submit">Gönder ve Kaydol</button>
-            <div class="form-bildirim"></div>
+            <div class="form-aksiyon-satir">
+                <button type="submit">Gönder ve Kaydol</button>
+                <button type="button" id="verileriSifirlaBtn" class="ikincil-btn">Yerel Verileri Sıfırla</button>
+            </div>
+            <div class="form-bildirim" aria-live="polite"></div>
         </form>
 
         <div class="yorumlar-bolumu">
             <h3>Kullanıcı Değerlendirmeleri (<span id="yorumSayisi">1</span> Yorum · Ortalama: <span id="ortalamaPuan">9.0</span>/10)</h3>
-            <div id="yorumListesi"></div>
+            <div id="yorumListesi" aria-live="polite"></div>
         </div>
     </section>
 </main>
+
+<button type="button" id="yukariCikBtn" class="yukari-cik-btn" aria-label="Sayfanın en üstüne çık">↑ Yukarı</button>
 
 <footer>
     <p>&copy; 2026 Lezzet Rehberi · Tüm hakları saklıdır.</p>
