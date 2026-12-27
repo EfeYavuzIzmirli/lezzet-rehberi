@@ -17,6 +17,7 @@
         <ul id="anaMenu">
             <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
             <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="tarif-yonetimi.html">Tarif Yönetimi</a></li>
             <li><a href="hakkimizda.html">Hakkımızda</a></li>
             <li><a href="iletisim.html">İletişim</a></li>
         </ul>
@@ -26,79 +27,92 @@
 <main>
     <section id="giris">
         <h2>Ev Yapımı Pratik Lezzetler</h2>
-        <p>Harika yemekler yapmak için ihtiyacınız olan tarifler burada.</p>
+        <p>Harika yemekler yapmak için ihtiyacınız olan tarifler burada. Porsiyon ölçekleme, canlı filtreleme ve tarayıcı hafızalı tarif yönetimi tek yerde.</p>
     </section>
 
     <section id="tarifler">
         <h2>Günün Tarifi: Fırında Kremalı Makarna</h2>
 
-        <div class="porsiyon-bar">
-            <label for="porsiyonSecici"><strong>Porsiyon Sayısı:</strong></label>
-            <select id="porsiyonSecici">
-                <option value="1" selected>1 Porsiyon</option>
-                <option value="2">2 Porsiyon</option>
-                <option value="3">3 Porsiyon</option>
-                <option value="4">4 Porsiyon</option>
-            </select>
-            <span id="porsiyonBilgi" class="durum-rozeti">1x Ölçek</span>
+        <div class="tarif-vitrin-grid">
+            <div class="vitrin-gorsel-kutu">
+                <img src="img/yemek2.jpg" alt="Fırında Kremalı Makarna Görseli">
+                <div class="mini-galeri">
+                    <img src="img/yemek2.jpg" alt="Fırında Kremalı Makarna">
+                    <img src="img/yemek1.jpg" alt="Klasik Mercimek Çorbası">
+                    <img src="img/yemek3.jpg" alt="Pratik Mozaik Pasta">
+                </div>
+            </div>
+
+            <div>
+                <div class="porsiyon-bar">
+                    <label for="porsiyonSecici"><strong>Porsiyon Sayısı:</strong></label>
+                    <select id="porsiyonSecici">
+                        <option value="1" selected>1 Porsiyon</option>
+                        <option value="2">2 Porsiyon</option>
+                        <option value="3">3 Porsiyon</option>
+                        <option value="4">4 Porsiyon</option>
+                    </select>
+                    <span id="porsiyonBilgi" class="durum-rozeti">1x Ölçek</span>
+                </div>
+
+                <h3>Gerekli Malzemeler</h3>
+                <ul id="malzemeListesi">
+                    <li data-miktar="1" data-birim="paket makarna">1 paket makarna</li>
+                    <li data-miktar="200" data-birim="ml krema">200 ml krema</li>
+                    <li data-miktar="1" data-birim="su bardağı kaşar peyniri">1 su bardağı kaşar peyniri</li>
+                    <li data-miktar="1" data-birim="çay kaşığı tuz ve karabiber">1 çay kaşığı tuz ve karabiber</li>
+                </ul>
+
+                <h3>Hazırlanış Adımları</h3>
+                <ol>
+                    <li>Makarnayı bol tuzlu suda 8-10 dakika haşlayın.</li>
+                    <li>Kremayı ve baharatları tencerede ısıtın.</li>
+                    <li>Haşlanan makarnayı sosla karıştırıp fırın kabına alın.</li>
+                    <li>Üzerine kaşar serpip 180 derecede kızarana kadar pişirin.</li>
+                </ol>
+            </div>
         </div>
-
-        <img src="img/yemek2.jpg" alt="Fırında Kremalı Makarna Görseli" width="300">
-
-        <h3>Gerekli Malzemeler</h3>
-        <ul id="malzemeListesi">
-            <li data-miktar="1" data-birim="paket makarna">1 paket makarna</li>
-            <li data-miktar="200" data-birim="ml krema">200 ml krema</li>
-            <li data-miktar="1" data-birim="su bardağı kaşar peyniri">1 su bardağı kaşar peyniri</li>
-            <li data-miktar="1" data-birim="çay kaşığı tuz ve karabiber">1 çay kaşığı tuz ve karabiber</li>
-        </ul>
-
-        <h3>Hazırlanış Adımları</h3>
-        <ol>
-            <li>Makarnayı bol tuzlu suda 8-10 dakika haşlayın.</li>
-            <li>Kremayı ve baharatları tencerede ısıtın.</li>
-            <li>Haşlanan makarnayı sosla karıştırıp fırın kabına alın.</li>
-            <li>Üzerine kaşar serpip 180 derecede kızarana kadar pişirin.</li>
-        </ol>
     </section>
 
     <section id="tablo-bolumu">
         <h2>Porsiyon ve Besin Değerleri</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Bileşenler</th>
-                    <th>Miktar (Seçili Porsiyon)</th>
-                    <th>Günlük İhtiyaç Oranı</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Kalori</td>
-                    <td data-tablo-deger="450" data-tablo-birim="kcal">450 kcal</td>
-                    <td>%22</td>
-                </tr>
-                <tr>
-                    <td>Karbonhidrat</td>
-                    <td data-tablo-deger="55" data-tablo-birim="g">55 g</td>
-                    <td>%18</td>
-                </tr>
-                <tr>
-                    <td>Protein</td>
-                    <td data-tablo-deger="14" data-tablo-birim="g">14 g</td>
-                    <td>%28</td>
-                </tr>
-                <tr>
-                    <td>Yağ</td>
-                    <td data-tablo-deger="18" data-tablo-birim="g">18 g</td>
-                    <td>%25</td>
-                </tr>
-                <tr>
-                    <td colspan="2">Alerjen Uyarısı: Glüten ve Süt Ürünü İçerir</td>
-                    <td><strong>Dikkat</strong></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="tablo-sarmal">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bileşenler</th>
+                        <th>Miktar (Seçili Porsiyon)</th>
+                        <th>Günlük İhtiyaç Oranı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kalori</td>
+                        <td data-tablo-deger="450" data-tablo-birim="kcal">450 kcal</td>
+                        <td>%22</td>
+                    </tr>
+                    <tr>
+                        <td>Karbonhidrat</td>
+                        <td data-tablo-deger="55" data-tablo-birim="g">55 g</td>
+                        <td>%18</td>
+                    </tr>
+                    <tr>
+                        <td>Protein</td>
+                        <td data-tablo-deger="14" data-tablo-birim="g">14 g</td>
+                        <td>%28</td>
+                    </tr>
+                    <tr>
+                        <td>Yağ</td>
+                        <td data-tablo-deger="18" data-tablo-birim="g">18 g</td>
+                        <td>%25</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">Alerjen Uyarısı: Glüten ve Süt Ürünü İçerir</td>
+                        <td><strong>Dikkat</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
     <section id="bulten">

@@ -8,6 +8,8 @@
 </head>
 <body>
 
+<div id="okumaCubugu" class="okuma-cubugu" aria-hidden="true"></div>
+
 <header>
     <h1>Lezzet Rehberi</h1>
     <button id="mobilMenuBtn" class="mobil-menu-btn" type="button">☰ Menü</button>
@@ -15,6 +17,7 @@
         <ul id="anaMenu">
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="tarif-yonetimi.html">Tarif Yönetimi</a></li>
             <li><a href="hakkimizda.html">Hakkımızda</a></li>
             <li><a href="iletisim.html" class="aktif">İletişim</a></li>
         </ul>
@@ -33,6 +36,7 @@
             <p><strong>E-posta:</strong> iletisim@lezzetrehberi.com</p>
             <p><strong>Konum:</strong> Ankara, Türkiye</p>
             <p><strong>Çalışma Saatleri:</strong> Hafta içi 09:00 - 18:00</p>
+            <img src="img/yemek2.jpg" alt="Lezzet Rehberi Mutfak" style="margin-top: 14px;">
         </article>
 
         <form id="iletisimFormu" action="" method="post" novalidate>
@@ -66,10 +70,12 @@
             </p>
 
             <button type="submit">Mesajı Gönder</button>
-            <div class="form-bildirim"></div>
+            <div class="form-bildirim" aria-live="polite"></div>
         </form>
     </section>
 </main>
+
+<button type="button" id="yukariCikBtn" class="yukari-cik-btn" aria-label="Sayfanın en üstüne çık">↑ Yukarı</button>
 
 <footer>
     <p>&copy; 2026 Lezzet Rehberi · Tüm hakları saklıdır.</p>
