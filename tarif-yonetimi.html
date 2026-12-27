@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Rehberi - Tarif Yönetimi</title>
+    <link rel="stylesheet" href="css/still.css">
+</head>
+<body>
+
+<div id="okumaCubugu" class="okuma-cubugu" aria-hidden="true"></div>
+
+<header>
+    <h1>Lezzet Rehberi</h1>
+    <button id="mobilMenuBtn" class="mobil-menu-btn" type="button">☰ Menü</button>
+    <nav>
+        <ul id="anaMenu">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="tarif-yonetimi.html" class="aktif">Tarif Yönetimi</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="sayfa-baslik">
+        <h2>Tarif Yönetim Paneli (CRUD)</h2>
+        <p>Özel tariflerinizi ekleyin, güncelleyin, listeleyin ve silin. Tüm kayıtlar tarayıcı hafızasında saklanır.</p>
+    </section>
+
+    <section class="ozet-kartlar">
+        <div class="ozet-kart">
+            <strong id="toplamTarifSayisi">0</strong>
+            <span>Kayıtlı Tarif</span>
+        </div>
+        <div class="ozet-kart">
+            <strong id="ortalamaSureDegeri">0 dk</strong>
+            <span>Ortalama Süre</span>
+        </div>
+        <div class="ozet-kart">
+            <strong id="favoriOzetSayisi">0</strong>
+            <span>Favori Tarif</span>
+        </div>
+    </section>
+
+    <section>
+        <h2 id="crudFormBaslik">Yeni Tarif Ekle</h2>
+        <form id="tarifYonetimFormu" novalidate>
+            <input type="hidden" id="duzenlenenTarifId" value="">
+            <p>
+                <label for="tarifAdiInput">Tarif Adı:</label><br>
+                <input type="text" id="tarifAdiInput" placeholder="Örn: Fırında Sebzeli Mücver" required>
+                <span class="alan-uyari" id="tarifAdiHata"></span>
+            </p>
+            <p>
+                <label for="tarifKategoriInput">Kategori:</label><br>
+                <select id="tarifKategoriInput">
+                    <option value="Ana Yemek">Ana Yemek</option>
+                    <option value="Çorbalar">Çorbalar</option>
+                    <option value="Tatlılar">Tatlılar</option>
+                </select>
+            </p>
+            <p>
+                <label for="tarifSureInput">Hazırlama Süresi (Dakika):</label><br>
+                <input type="number" id="tarifSureInput" min="1" max="300" value="25" required>
+                <span class="alan-uyari" id="tarifSureHata"></span>
+            </p>
+            <p>
+                <label for="tarifPorsiyonInput">Porsiyon:</label><br>
+                <input type="number" id="tarifPorsiyonInput" min="1" max="20" value="2" required>
+            </p>
+            <p>
+                <label for="tarifMalzemelerInput">Malzemeler (virgülle ayırın):</label><br>
+                <textarea id="tarifMalzemelerInput" rows="2" placeholder="Örn: kabak, yumurta, dereotu, un"></textarea>
+            </p>
+            <p>
+                <label for="tarifYapilisInput">Yapılışı:</label><br>
+                <textarea id="tarifYapilisInput" rows="3" placeholder="Kısa hazırlama adımları..."></textarea>
+            </p>
+            <div class="form-aksiyon-satir">
+                <button type="submit" id="tarifKaydetBtn">Tarifi Kaydet</button>
+                <button type="button" id="tarifIptalBtn" class="ikincil-btn gizli">Düzenlemeyi İptal Et</button>
+            </div>
+            <div class="form-bildirim" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <section>
+        <h2>Kayıtlı Tarifler Tablosu</h2>
+        <div class="tablo-sarmal">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tarif Adı</th>
+                        <th>Kategori</th>
+                        <th>Süre</th>
+                        <th>Porsiyon</th>
+                        <th>Malzemeler</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="tarifTabloGovdesi"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<button type="button" id="yukariCikBtn" class="yukari-cik-btn" aria-label="Sayfanın en üstüne çık">↑ Yukarı</button>
+
+<footer>
+    <p>&copy; 2026 Lezzet Rehberi · Tüm hakları saklıdır.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
