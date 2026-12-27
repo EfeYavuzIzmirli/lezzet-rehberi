@@ -1,6 +1,7 @@
 const FAVORILER_ANAHTAR = "lezzetRehberiFavoriler";
 const YORUMLAR_ANAHTAR = "lezzetRehberiYorumlar";
 const DURUM_ANAHTAR = "lezzetRehberiDurumHafta8";
+const TARIFLER_ANAHTAR = "lezzetRehberiTariflerCRUD";
 
 const VARSAYILAN_YORUMLAR = [
     {
@@ -19,6 +20,27 @@ const VARSAYILAN_DURUM = {
     sadeceFavoriler: false,
     porsiyon: 1
 };
+
+const VARSAYILAN_TARIFLER = [
+    {
+        id: "crud-1",
+        ad: "Fırında Kremalı Makarna",
+        kategori: "Ana Yemek",
+        sure: 25,
+        porsiyon: 2,
+        malzemeler: "makarna, krema, kaşar peyniri",
+        yapilis: "Haşlanan makarnayı kremayla karıştırıp kaşarla fırınlayın."
+    },
+    {
+        id: "crud-2",
+        ad: "Klasik Mercimek Çorbası",
+        kategori: "Çorbalar",
+        sure: 20,
+        porsiyon: 4,
+        malzemeler: "kırmızı mercimek, soğan, havuç, tereyağı",
+        yapilis: "Sebzeleri haşlayıp blenderdan geçirin, sos ekleyin."
+    }
+];
 
 let durum = { ...VARSAYILAN_DURUM };
 
@@ -527,6 +549,168 @@ function tarifFormuKontrol(olay) {
     formSinirlariniTemizle(form);
 }
 
+function crudTarifleriGetir() {
+    const kayitli = localStorage.getItem(TARIFLER_ANAHTAR);
+    if (!kayitli) {
+        localStorage.setItem(TARIFLER_ANAHTAR, JSON.stringify(VARSAYILAN_TARIFLER));
+        return [...VARSAYILAN_TARIFLER];
+    }
+    try {
+        return JSON.parse(kayitli);
+    } catch {
+        return [...VARSAYILAN_TARIFLER];
+    }
+}
+
+function crudTarifleriKaydet(liste) {
+    localStorage.setItem(TARIFLER_ANAHTAR, JSON.stringify(liste));
+}
+
+function crudOzetGuncelle(liste) {
+    const toplamEl = document.querySelector("#toplamTarifSayisi");
+    const sureEl = document.querySelector("#ortalamaSureDegeri");
+    const favEl = document.querySelector("#favoriOzetSayisi");
+
+    if (toplamEl) toplamEl.textContent = liste.length;
+    if (sureEl) {
+        const ort = liste.length
+            ? Math.round(liste.reduce((acc, t) => acc + Number(t.sure || 0), 0) / liste.length)
+            : 0;
+        sureEl.textContent = ort + " dk";
+    }
+    if (favEl) {
+        const favs = favorileriGetir();
+        favEl.textContent = favs.length;
+    }
+}
+
+function crudTablosunuCiz() {
+    const tbody = document.querySelector("#tarifTabloGovdesi");
+    if (!tbody) return;
+
+    const liste = crudTarifleriGetir();
+    tbody.innerHTML = "";
+
+    liste.forEach(function (tarif) {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+            "<td>" + tarif.ad + "</td>" +
+            "<td>" + tarif.kategori + "</td>" +
+            "<td>" + tarif.sure + " dk</td>" +
+            "<td>" + tarif.porsiyon + "</td>" +
+            "<td>" + (tarif.malzemeler || "-") + "</td>" +
+            "<td>" +
+                "<button type='button' class='tablo-duzenle-btn' data-id='" + tarif.id + "'>Düzenle</button>" +
+                "<button type='button' class='tablo-sil-btn' data-id='" + tarif.id + "'>Sil</button>" +
+            "</td>";
+        tbody.appendChild(tr);
+    });
+
+    crudOzetGuncelle(liste);
+}
+
+function tarifYonetimiBaslat() {
+    const form = document.querySelector("#tarifYonetimFormu");
+    const tbody = document.querySelector("#tarifTabloGovdesi");
+    if (!form || !tbody) return;
+
+    const idInput = document.querySelector("#duzenlenenTarifId");
+    const adInput = document.querySelector("#tarifAdiInput");
+    const katInput = document.querySelector("#tarifKategoriInput");
+    const sureInput = document.querySelector("#tarifSureInput");
+    const porsiyonInput = document.querySelector("#tarifPorsiyonInput");
+    const malzemeInput = document.querySelector("#tarifMalzemelerInput");
+    const yapilisInput = document.querySelector("#tarifYapilisInput");
+    const baslikEl = document.querySelector("#crudFormBaslik");
+    const iptalBtn = document.querySelector("#tarifIptalBtn");
+    const bildirim = form.querySelector(".form-bildirim");
+
+    function formuSifirla() {
+        form.reset();
+        idInput.value = "";
+        baslikEl.textContent = "Yeni Tarif Ekle";
+        iptalBtn.classList.add("gizli");
+    }
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const ad = adInput.value.trim();
+        const sure = Number(sureInput.value);
+
+        if (ad.length < 2 || isNaN(sure) || sure < 1) {
+            bildirimGoster(bildirim, "Lütfen geçerli bir tarif adı ve süre girin.", "hata");
+            return;
+        }
+
+        let liste = crudTarifleriGetir();
+        const duzenlenenId = idInput.value;
+
+        if (duzenlenenId) {
+            liste = liste.map(function (item) {
+                if (item.id === duzenlenenId) {
+                    return {
+                        ...item,
+                        ad: ad,
+                        kategori: katInput.value,
+                        sure: sure,
+                        porsiyon: Number(porsiyonInput.value) || 1,
+                        malzemeler: malzemeInput.value.trim(),
+                        yapilis: yapilisInput.value.trim()
+                    };
+                }
+                return item;
+            });
+            bildirimGoster(bildirim, "Tarif güncellendi.", "basari");
+        } else {
+            liste.unshift({
+                id: "crud-" + Date.now(),
+                ad: ad,
+                kategori: katInput.value,
+                sure: sure,
+                porsiyon: Number(porsiyonInput.value) || 1,
+                malzemeler: malzemeInput.value.trim(),
+                yapilis: yapilisInput.value.trim()
+            });
+            bildirimGoster(bildirim, "Yeni tarif eklendi.", "basari");
+        }
+
+        crudTarifleriKaydet(liste);
+        crudTablosunuCiz();
+        formuSifirla();
+    });
+
+    iptalBtn.addEventListener("click", formuSifirla);
+
+    tbody.addEventListener("click", function (e) {
+        const hedef = e.target;
+        const id = hedef.dataset.id;
+        if (!id) return;
+
+        let liste = crudTarifleriGetir();
+
+        if (hedef.classList.contains("tablo-sil-btn")) {
+            liste = liste.filter((item) => item.id !== id);
+            crudTarifleriKaydet(liste);
+            crudTablosunuCiz();
+            bildirimGoster(bildirim, "Tarif silindi.", "basari");
+        } else if (hedef.classList.contains("tablo-duzenle-btn")) {
+            const kayit = liste.find((item) => item.id === id);
+            if (!kayit) return;
+            idInput.value = kayit.id;
+            adInput.value = kayit.ad;
+            katInput.value = kayit.kategori;
+            sureInput.value = kayit.sure;
+            porsiyonInput.value = kayit.porsiyon;
+            malzemeInput.value = kayit.malzemeler || "";
+            yapilisInput.value = kayit.yapilis || "";
+            baslikEl.textContent = "Tarifi Güncelle";
+            iptalBtn.classList.remove("gizli");
+        }
+    });
+
+    crudTablosunuCiz();
+}
+
 function sayfaBaslat() {
     durumYukle();
     okumaCubuguVeYukariButonuBaslat();
@@ -612,9 +796,11 @@ function sayfaBaslat() {
             localStorage.removeItem(FAVORILER_ANAHTAR);
             localStorage.removeItem(YORUMLAR_ANAHTAR);
             localStorage.removeItem(DURUM_ANAHTAR);
+            localStorage.removeItem(TARIFLER_ANAHTAR);
             durum = { ...VARSAYILAN_DURUM };
             porsiyonOlceginiUygula(1);
             yorumlariEkranaCiz();
+            crudTablosunuCiz();
             const form = document.querySelector("#tarifFormu");
             if (form) {
                 const bildirimKutusu = form.querySelector(".form-bildirim");
@@ -644,6 +830,8 @@ function sayfaBaslat() {
         karakterSayaciBagla("#yorum", "#yorumSayac", 200);
         tarifFormu.addEventListener("submit", tarifFormuKontrol);
     }
+
+    tarifYonetimiBaslat();
 }
 
 document.addEventListener("DOMContentLoaded", sayfaBaslat);
